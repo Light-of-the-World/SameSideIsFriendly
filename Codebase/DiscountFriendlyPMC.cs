@@ -195,7 +195,15 @@ namespace SameSideIsFriendly.Codebase
                 if (bot == null || bot.BotsGroup == null) continue;
                 if (bot.IsDead) continue;
                 if (bot == OGbot) continue;
-                bot.BotsGroup.AddEnemy(rPlayer, EBotEnemyCause.byKill);
+                try
+                {
+                    bot.BotsGroup.AddEnemy(rPlayer, EBotEnemyCause.byKill);
+                }
+                catch (Exception ex)
+                {
+                    Plugin.Log.LogError(ex);
+                    Plugin.Log.LogError("Bot " + bot.name + " was the bot that threw the error, is this the same as " + OGbot.name);
+                }
             }
         }
 
