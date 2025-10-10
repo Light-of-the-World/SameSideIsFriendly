@@ -193,6 +193,7 @@ namespace SameSideIsFriendly.Codebase
             foreach (var bot in friendlyBots)
             {
                 if (bot == null || bot.BotsGroup == null) continue;
+                if (bot.IsDead) continue;
                 bot.BotsGroup.AddEnemy(rPlayer, EBotEnemyCause.byKill);
             }
         }
