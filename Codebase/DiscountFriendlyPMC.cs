@@ -188,12 +188,13 @@ namespace SameSideIsFriendly.Codebase
         }
         */
 
-        private void AddPlayerAsEnemy()
+        private void AddPlayerAsEnemy(BotOwner OGbot)
         {
             foreach (var bot in friendlyBots)
             {
                 if (bot == null || bot.BotsGroup == null) continue;
                 if (bot.IsDead) continue;
+                if (bot == OGbot) continue;
                 bot.BotsGroup.AddEnemy(rPlayer, EBotEnemyCause.byKill);
             }
         }
@@ -213,7 +214,7 @@ namespace SameSideIsFriendly.Codebase
                 Invoke("DisableTeamkillMessage", 10);
                 CancelInvoke("SetTeamToFriendly");
                 CancelInvoke("DoubleCheckFixedBots");
-                AddPlayerAsEnemy();
+                AddPlayerAsEnemy(bot);
             }
         }
 
