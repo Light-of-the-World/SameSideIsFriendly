@@ -112,16 +112,12 @@ namespace SameSideIsFriendly.Patches
             {
                 return true;
             }
+            if (person.IsAI) return true;
             if (DiscountFriendlyPMC.hasKilledTeammate) return true;
             if (person.Profile.Info.Side == __instance.Side)
             {
-                Plugin.Log.LogInfo("A bot is trying to become hostile.");
-                if (DiscountFriendlyPMC.friendlyBots.Contains(__instance._initialBot))
-                {
-                    Plugin.Log.LogInfo($"Preventing the friendly bot {__instance._initialBot.Profile.Nickname} from becoming hostile to the player, attempted method was BotsGroup.AddEnemy");
-                    return false;
-                }
-                else return true;
+                Plugin.Log.LogInfo($"Preventing the friendly bot {__instance._initialBot.Profile.Nickname} from becoming hostile to the player.");
+                return false;
             }
             else return true;
         }
