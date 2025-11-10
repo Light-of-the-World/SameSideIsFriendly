@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace SameSideIsFriendly
 {
-    [BepInPlugin("Light.SameSideIsFriendly", "SameSideIsFriendly", "1.0.1")]
+    [BepInPlugin("Light.SameSideIsFriendly", "SameSideIsFriendly", "2.0.0")]
     public class Plugin : BaseUnityPlugin
     {
         public static ManualLogSource Log;
