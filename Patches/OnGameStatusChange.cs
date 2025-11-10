@@ -91,9 +91,9 @@ namespace SameSideIsFriendly.Patches
         private static bool Prefix (BotEnemiesController __instance, IPlayer enemy)
         {
             if (enemy != DiscountFriendlyPMC.rPlayerForPatchCheck) return true;
-            if (DiscountFriendlyPMC.friendlyBots.Contains(__instance.botOwner_0))
+            if (DiscountFriendlyPMC.friendlyBots.Contains(__instance.BotOwner_0))
             {
-                Plugin.Log.LogInfo($"Preventing the friendly bot {__instance.botOwner_0.Profile.Nickname} from becoming hostile to the player, attempted method was BotEnemiesController.AddNew");
+                Plugin.Log.LogInfo($"Preventing the friendly bot {__instance.BotOwner_0.Profile.Nickname} from becoming hostile to the player, attempted method was BotEnemiesController.AddNew");
                 return false;
             }
             else return true;
@@ -116,7 +116,7 @@ namespace SameSideIsFriendly.Patches
             if (DiscountFriendlyPMC.hasKilledTeammate) return true;
             if (person.Profile.Info.Side == __instance.Side)
             {
-                Plugin.Log.LogInfo($"Preventing the friendly bot {__instance._initialBot.Profile.Nickname} from becoming hostile to the player.");
+                Plugin.Log.LogInfo($"Preventing the friendly bot {__instance.InitialBot.Profile.Nickname} from becoming hostile to the player.");
                 return false;
             }
             else return true;
